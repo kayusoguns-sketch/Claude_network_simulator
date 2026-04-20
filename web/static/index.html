@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDR Attack Simulator</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-brand">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#58a6ff"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>EDR Attack Simulator</span>
+  </div>
+  <div class="header-controls">
+    <input type="text" id="target-input" class="target-input" placeholder="Target IP / hostname (blank = localhost)" />
+    <button class="btn btn-primary" id="btn-run-all">&#9654; Run All Modules</button>
+    <button class="btn btn-danger" id="btn-stop" disabled>&#9632; Stop</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Scenarios</div>
+      <div id="scenario-list" class="scenario-list">
+        <div class="loading-text">Loading…</div>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Modules by Tactic</div>
+      <div id="module-list" class="module-list">
+        <div class="loading-text">Loading…</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="tabs">
+      <button class="tab active" data-tab="live">Live Run</button>
+      <button class="tab" data-tab="sessions">Sessions</button>
+    </div>
+
+    <div id="tab-live" class="tab-content active">
+      <div class="run-status" id="run-status"></div>
+      <div class="terminal" id="terminal">
+        <div class="terminal-placeholder">Select a scenario or module from the sidebar to begin.</div>
+      </div>
+      <div class="results-wrapper" id="results-wrapper" style="display:none">
+        <div class="results-header">
+          <span id="results-summary" class="results-summary"></span>
+        </div>
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>Technique</th>
+              <th>Tactic</th>
+              <th>Result</th>
+              <th>Details</th>
+              <th>ms</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-sessions" class="tab-content">
+      <div id="sessions-list" class="sessions-list">
+        <div class="loading-text">Loading sessions…</div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<div id="modal-overlay" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <span id="modal-title">Session Details</span>
+      <button class="modal-close" id="modal-close">&#x2715;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
