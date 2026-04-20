@@ -1,0 +1,59 @@
+name: "Ransomware Behavior Simulation"
+description: "Simulate pre-encryption ransomware behaviors: discovery, credential theft, lateral spread, file staging, and C2 check-in"
+default_target: null
+
+steps:
+  - module: service_enum
+    description: "Discovery: Enumerate processes to find backup software, AV, EDR"
+    enabled: true
+    delay: 0.3
+
+  - module: port_scanner
+    description: "Discovery: Scan for RDP/SMB/network targets to spread"
+    enabled: true
+    delay: 0.5
+
+  - module: network_enum
+    description: "Discovery: Enumerate network shares for encryption targets"
+    enabled: true
+    delay: 0.3
+
+  - module: shadow_access
+    description: "Credential Access: Harvest credentials for lateral movement"
+    enabled: true
+    delay: 0.3
+
+  - module: log_clearing
+    description: "Defense Evasion: Clear logs to hinder forensics"
+    simulate_clear: true
+    enabled: true
+    delay: 0.2
+
+  - module: process_masq
+    description: "Defense Evasion: Masquerade ransomware binary as system process"
+    enabled: true
+    delay: 0.3
+
+  - module: file_staging
+    description: "Collection: Identify high-value files before encryption"
+    enabled: true
+    delay: 0.3
+
+  - module: dns_beacon
+    description: "C2: Phone-home to C2 for encryption key retrieval"
+    enabled: true
+    delay: 0.5
+
+  - module: http_beacon
+    description: "C2: HTTP check-in with victim metadata"
+    enabled: true
+    delay: 0.5
+
+  - module: http_exfil
+    description: "Exfiltration: Exfiltrate critical files before encryption (double extortion)"
+    enabled: true
+    delay: 0.3
+
+  - module: ssh_lateral
+    description: "Lateral Movement: Spread to adjacent hosts via SSH"
+    enabled: true

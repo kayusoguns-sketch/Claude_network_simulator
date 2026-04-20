@@ -1,0 +1,90 @@
+name: "APT Simulation Chain"
+description: "Full APT-style kill chain: recon → execution → persistence → credential access → lateral movement → C2 → exfiltration"
+default_target: null
+
+steps:
+  - module: port_scanner
+    description: "Phase 1 — Reconnaissance: TCP port scan"
+    enabled: true
+    delay: 0.5
+
+  - module: service_enum
+    description: "Phase 1 — Reconnaissance: Enumerate local services and processes"
+    enabled: true
+    delay: 0.2
+
+  - module: process_exec
+    description: "Phase 2 — Execution: Suspicious process spawning (whoami recon)"
+    pattern: "whoami_recon"
+    enabled: true
+    delay: 0.3
+
+  - module: script_exec
+    description: "Phase 2 — Execution: Drop and execute recon script"
+    enabled: true
+    delay: 0.5
+
+  - module: cron_persistence
+    description: "Phase 3 — Persistence: Inject cron-based persistence"
+    enabled: true
+    delay: 0.3
+
+  - module: startup_script
+    description: "Phase 3 — Persistence: Modify shell profile for persistence"
+    enabled: true
+    delay: 0.3
+
+  - module: shadow_access
+    description: "Phase 4 — Credential Access: Attempt to access shadow/credential files"
+    enabled: true
+    delay: 0.2
+
+  - module: browser_creds
+    description: "Phase 4 — Credential Access: Survey browser credential storage"
+    enabled: true
+    delay: 0.2
+
+  - module: log_clearing
+    description: "Phase 5 — Defense Evasion: Enumerate and simulate log clearing"
+    simulate_clear: true
+    enabled: true
+    delay: 0.2
+
+  - module: process_masq
+    description: "Phase 5 — Defense Evasion: Masquerade benign binaries under suspicious names"
+    enabled: true
+    delay: 0.3
+
+  - module: ssh_lateral
+    description: "Phase 6 — Lateral Movement: Probe SSH on discovered hosts"
+    enabled: true
+    delay: 0.3
+
+  - module: network_enum
+    description: "Phase 6 — Lateral Movement: Enumerate network shares"
+    enabled: true
+    delay: 0.3
+
+  - module: file_staging
+    description: "Phase 7 — Collection: Discover and stage sensitive files"
+    enabled: true
+    delay: 0.3
+
+  - module: dns_beacon
+    description: "Phase 8 — C2: DNS beaconing simulation"
+    enabled: true
+    delay: 0.5
+
+  - module: http_beacon
+    description: "Phase 8 — C2: HTTP C2 beacon simulation"
+    enabled: true
+    delay: 0.5
+
+  - module: dns_exfil
+    description: "Phase 9 — Exfiltration: DNS-based data exfiltration"
+    enabled: true
+    delay: 0.3
+
+  - module: http_exfil
+    description: "Phase 9 — Exfiltration: HTTP POST data exfiltration"
+    enabled: true

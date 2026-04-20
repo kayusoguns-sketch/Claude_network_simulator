@@ -1,0 +1,55 @@
+name: "Lateral Movement Focus"
+description: "Deep test of lateral movement and network traversal detection capabilities"
+default_target: null
+
+steps:
+  - module: port_scanner
+    description: "Recon: Scan for SSH, SMB, RDP, WinRM ports"
+    ports: [22, 135, 139, 445, 3389, 5985, 5986]
+    enabled: true
+    delay: 0.3
+
+  - module: service_enum
+    description: "Discovery: Identify running services on target"
+    enabled: true
+    delay: 0.2
+
+  - module: network_enum
+    description: "Network Discovery: Map SMB shares and routing"
+    enabled: true
+    delay: 0.3
+
+  - module: shadow_access
+    description: "Credential Access: Harvest SSH keys and credential files"
+    enabled: true
+    delay: 0.2
+
+  - module: browser_creds
+    description: "Credential Access: Extract browser-stored credentials"
+    enabled: true
+    delay: 0.2
+
+  - module: ssh_lateral
+    description: "Lateral Movement: SSH pivot using harvested keys"
+    enabled: true
+    delay: 0.5
+
+  - module: process_exec
+    description: "Execution: Run discovery commands on compromised host"
+    pattern: "net_user_enum"
+    enabled: true
+    delay: 0.3
+
+  - module: all_patterns_exec
+    description: "Execution: Run full recon command suite"
+    enabled: true
+    delay: 0.3
+
+  - module: file_staging
+    description: "Collection: Stage files from lateral host"
+    enabled: true
+    delay: 0.3
+
+  - module: dns_exfil
+    description: "Exfiltration: Exfil collected data via DNS tunneling"
+    enabled: true

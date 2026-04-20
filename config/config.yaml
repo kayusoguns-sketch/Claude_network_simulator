@@ -1,0 +1,41 @@
+simulator:
+  name: "EDR Attack Simulator"
+  version: "1.0.0"
+  log_level: "INFO"
+  reports_dir: "reports"
+  cleanup_after_run: true
+
+network:
+  default_timeout: 3
+  scan_delay: 0.1        # seconds between port probes
+  max_threads: 50
+
+c2:
+  beacon_interval: 5     # seconds between simulated beacons
+  beacon_count: 3
+  dns_server: "8.8.8.8"
+  http_timeout: 5
+
+exfiltration:
+  chunk_size: 32         # bytes per DNS label
+  max_chunks: 10
+
+targets:
+  default_ports:
+    - 21
+    - 22
+    - 23
+    - 25
+    - 53
+    - 80
+    - 110
+    - 135
+    - 139
+    - 143
+    - 443
+    - 445
+    - 3306
+    - 3389
+    - 5900
+    - 8080
+    - 8443
